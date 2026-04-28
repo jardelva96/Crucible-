@@ -1,0 +1,13 @@
+id: aspnet-spring
+name: ASP.NET Core → Spring Boot
+status: experimental
+source:
+  framework: aspnet-core
+  version: "8.0"
+target:
+  framework: spring-boot
+  version: "3.3"
+description: >
+  Converts user-written code (controllers, entities, DTOs, services, validation, config)
+  from ASP.NET Core 8 + EF Core to Spring Boot 3.3 + JPA/Hibernate.
+  Infrastructure (auth, logging, jobs) is not auto-converted — the report tells you what to install.

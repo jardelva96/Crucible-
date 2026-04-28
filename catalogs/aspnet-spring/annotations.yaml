@@ -1,0 +1,39 @@
+# Annotation / attribute mapping: ASP.NET Core → Spring Boot
+# Format: source attribute → target annotation
+
+# Controller-level
+"ApiController": "@RestController"
+"Controller": "@Controller"
+"Route": "@RequestMapping"
+"Authorize": "@PreAuthorize(\"isAuthenticated()\")"
+"AllowAnonymous": "@PreAuthorize(\"permitAll()\")"
+
+# HTTP method
+"HttpGet": "@GetMapping"
+"HttpPost": "@PostMapping"
+"HttpPut": "@PutMapping"
+"HttpDelete": "@DeleteMapping"
+"HttpPatch": "@PatchMapping"
+
+# Parameter sources
+"FromBody": "@RequestBody"
+"FromQuery": "@RequestParam"
+"FromRoute": "@PathVariable"
+"FromHeader": "@RequestHeader"
+"FromForm": "@ModelAttribute"
+
+# Validation
+"Required": "@NotNull"
+"StringLength": "@Size"
+"Range": "@Min / @Max"
+"EmailAddress": "@Email"
+"RegularExpression": "@Pattern"
+
+# EF Core entity
+"Table": "@Table"
+"Column": "@Column"
+"Key": "@Id"
+"DatabaseGenerated": "@GeneratedValue"
+"ForeignKey": "@JoinColumn"
+"NotMapped": "@Transient"
+"Index": "@Index (on @Table)"

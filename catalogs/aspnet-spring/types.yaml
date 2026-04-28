@@ -1,0 +1,43 @@
+# Type mapping: C#/.NET → Java
+"Guid": "UUID"
+"DateTime": "LocalDateTime"
+"DateOnly": "LocalDate"
+"TimeOnly": "LocalTime"
+"DateTimeOffset": "OffsetDateTime"
+"TimeSpan": "Duration"
+"decimal": "BigDecimal"
+"int": "Integer"
+"long": "Long"
+"short": "Short"
+"byte": "Byte"
+"float": "Float"
+"double": "Double"
+"bool": "Boolean"
+"string": "String"
+"object": "Object"
+"void": "void"
+
+# Collections
+"List<T>": "List<T>"
+"IEnumerable<T>": "List<T>"
+"ICollection<T>": "List<T>"
+"IList<T>": "List<T>"
+"IReadOnlyList<T>": "List<T>"
+"Dictionary<K,V>": "Map<K,V>"
+"IDictionary<K,V>": "Map<K,V>"
+"HashSet<T>": "Set<T>"
+
+# Async
+"Task": "CompletableFuture<Void>"
+"Task<T>": "CompletableFuture<T>"
+"ValueTask<T>": "CompletableFuture<T>"
+
+# ASP.NET return types
+"IActionResult": "ResponseEntity<?>"
+"ActionResult": "ResponseEntity<?>"
+"ActionResult<T>": "ResponseEntity<T>"
+"Task<IActionResult>": "ResponseEntity<?>"
+"Task<ActionResult<T>>": "ResponseEntity<T>"
+
+# Nullables
+"T?": "Optional<T> (or @Nullable T)"

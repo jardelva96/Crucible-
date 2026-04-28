@@ -1,0 +1,29 @@
+# Idiom / expression mapping: C# → Java
+"return Ok()": "return ResponseEntity.ok().build()"
+"return Ok(value)": "return ResponseEntity.ok(value)"
+"return NotFound()": "return ResponseEntity.notFound().build()"
+"return BadRequest()": "return ResponseEntity.badRequest().build()"
+"return BadRequest(value)": "return ResponseEntity.badRequest().body(value)"
+"return NoContent()": "return ResponseEntity.noContent().build()"
+"return Created(uri, value)": "return ResponseEntity.created(uri).body(value)"
+"return Unauthorized()": "return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()"
+
+# DI
+"_context.Set<T>()": "entityManager.createQuery(\"FROM T\")"
+"_context.SaveChangesAsync()": "// add @Transactional on the calling service method"
+"_context.Add(x)": "repository.save(x)"
+"_context.Remove(x)": "repository.delete(x)"
+
+# LINQ → Streams (subset; many idioms have direct equivalents)
+".Where(x => ...)": ".stream().filter(x -> ...)"
+".Select(x => ...)": ".stream().map(x -> ...)"
+".FirstOrDefault()": ".stream().findFirst().orElse(null)"
+".Any(x => ...)": ".stream().anyMatch(x -> ...)"
+".All(x => ...)": ".stream().allMatch(x -> ...)"
+".ToList()": ".collect(Collectors.toList())"
+".Count()": ".size()"
+".OrderBy(x => ...)": ".stream().sorted(Comparator.comparing(x -> ...))"
+
+# User identity
+"User.Identity.Name": "SecurityContextHolder.getContext().getAuthentication().getName()"
+"User.IsInRole(\"x\")": "SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream().anyMatch(a -> a.getAuthority().equals(\"ROLE_x\"))"

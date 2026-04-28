@@ -1,0 +1,52 @@
+# Libraries / features that need user action — not auto-converted.
+# Format: each entry maps a NuGet package or feature to a Spring equivalent + install instructions.
+
+- source: "Microsoft.AspNetCore.Authentication.JwtBearer"
+  reason: "JWT auth is configured via SecurityFilterChain in Spring Security."
+  suggestion: "spring-security + jjwt"
+  install:
+    - "org.springframework.boot:spring-boot-starter-security"
+    - "io.jsonwebtoken:jjwt-api:0.12.6"
+    - "io.jsonwebtoken:jjwt-impl:0.12.6"
+    - "io.jsonwebtoken:jjwt-jackson:0.12.6"
+
+- source: "Serilog"
+  reason: "Spring Boot uses Logback by default. Most Serilog sinks have Logback equivalents."
+  suggestion: "Configure logback-spring.xml"
+  install: []
+
+- source: "Hangfire"
+  reason: "No 1:1 equivalent. Spring options: @Scheduled (simple jobs) or Quartz (persisted jobs)."
+  suggestion: "quartz for persistence; @Scheduled for simple cron"
+  install:
+    - "org.springframework.boot:spring-boot-starter-quartz"
+
+- source: "AutoMapper"
+  reason: "Java equivalent: MapStruct (compile-time) or ModelMapper (runtime)."
+  suggestion: "MapStruct preferred for performance"
+  install:
+    - "org.mapstruct:mapstruct:1.6.2"
+    - "org.mapstruct:mapstruct-processor:1.6.2 (annotationProcessor)"
+
+- source: "FluentValidation"
+  reason: "Spring uses Bean Validation (JSR-380) + Hibernate Validator. Conversion is partial."
+  suggestion: "Move rules to @Valid annotations on DTOs; complex rules go to a custom Validator."
+  install:
+    - "org.springframework.boot:spring-boot-starter-validation"
+
+- source: "MediatR"
+  reason: "No direct equivalent. Spring promotes service injection over the mediator pattern."
+  suggestion: "Refactor handlers into services. ApplicationEventPublisher covers some cases."
+  install: []
+
+- source: "SignalR"
+  reason: "Spring uses WebSocket + STOMP. Programming model is different."
+  suggestion: "Manual rewrite required. Hub methods → @MessageMapping handlers."
+  install:
+    - "org.springframework.boot:spring-boot-starter-websocket"
+
+- source: "Microsoft.EntityFrameworkCore"
+  reason: "Maps to JPA + Hibernate. Most DbSet/LINQ usage is convertible; raw SQL needs review."
+  suggestion: "Use Spring Data JPA repositories"
+  install:
+    - "org.springframework.boot:spring-boot-starter-data-jpa"
